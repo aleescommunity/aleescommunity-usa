@@ -1,0 +1,25 @@
+name: Rename uploaded file to index.html
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename uploaded file to index.html
+        run: |
+          test -f aleescommunity-usa.html
+          rm -f index.html
+          mv aleescommunity-usa.html index.html
+          rm -f .github/workflows/rename.yml
+          git config user.name "aleescommunity"
+          git config user.email "aleescommunity@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Replace index.html with updated website" || echo "nothing to commit"
+          git push
